@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **attributes** | **[String: AnyCodable]** |  | 
 **orderRank** | **String** |  | [optional] 
 **isAutomated** | **Bool** |  | 
+**type** | [**WorkItemEntityTypeApiModel**](WorkItemEntityTypeApiModel.md) |  | 
 **name** | **String** |  | 
 **priority** | [**WorkItemPriority**](WorkItemPriority.md) |  | 
 **section** | [**TestPlanTestPointsSectionSearchApiResult**](TestPlanTestPointsSectionSearchApiResult.md) |  | 

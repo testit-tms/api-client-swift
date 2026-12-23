@@ -20,6 +20,8 @@ Name | Type | Description | Notes
 **globalId** | **Int64** | Global ID of the project | 
 **type** | [**ProjectType**](ProjectType.md) | Type of the project | 
 **workflowId** | **UUID** | ID of the workflow used in project | 
+**testStrategy** | [**TestStrategy**](TestStrategy.md) | Test strategy of the project | 
+**testCaseCoverageMode** | [**TestCaseCoverageMode**](TestCaseCoverageMode.md) | Coverage mode of test cases of the project | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

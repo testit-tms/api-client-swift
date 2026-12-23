@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**addTestPointsWithSections**](TestPlansAPI.md#addtestpointswithsections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections
-[**addWorkItemsWithSections**](TestPlansAPI.md#addworkitemswithsections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites
 [**apiV2TestPlansIdAnalyticsGet**](TestPlansAPI.md#apiv2testplansidanalyticsget) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan
 [**apiV2TestPlansIdAutobalancePost**](TestPlansAPI.md#apiv2testplansidautobalancepost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users
 [**apiV2TestPlansIdConfigurationsGet**](TestPlansAPI.md#apiv2testplansidconfigurationsget) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations
@@ -15,7 +13,6 @@ Method | HTTP request | Description
 [**apiV2TestPlansIdLinksGet**](TestPlansAPI.md#apiv2testplansidlinksget) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan
 [**apiV2TestPlansIdPatch**](TestPlansAPI.md#apiv2testplansidpatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan
 [**apiV2TestPlansIdSummariesGet**](TestPlansAPI.md#apiv2testplansidsummariesget) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan
-[**apiV2TestPlansIdTestPointsLastResultsGet**](TestPlansAPI.md#apiv2testplansidtestpointslastresultsget) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan
 [**apiV2TestPlansIdTestPointsResetPost**](TestPlansAPI.md#apiv2testplansidtestpointsresetpost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan
 [**apiV2TestPlansIdTestPointsTesterDelete**](TestPlansAPI.md#apiv2testplansidtestpointstesterdelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points
 [**apiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansAPI.md#apiv2testplansidtestpointstesteruseridpost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points
@@ -36,108 +33,6 @@ Method | HTTP request | Description
 [**start**](TestPlansAPI.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan
 [**updateTestPlan**](TestPlansAPI.md#updatetestplan) | **PUT** /api/v2/testPlans | Update TestPlan
 
-
-# **addTestPointsWithSections**
-```swift
-    open class func addTestPointsWithSections(id: String, workItemSelectModel: WorkItemSelectModel? = nil, completion: @escaping (_ data: Void?, _ error: Error?) -> Void)
-```
-
-Add test-points to TestPlan with sections
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import TestitApiClient
-
-let id = "id_example" // String | Test plan internal (guid format) or global (int format) identifier
-let workItemSelectModel = WorkItemSelectModel(filter: WorkItemFilterModel(nameOrId: "nameOrId_example", includeIds: [123], excludeIds: [123], projectIds: [123], name: "name_example", ids: [123], globalIds: [123], attributes: "TODO", isDeleted: false, sectionIds: [123], createdByIds: [123], modifiedByIds: [123], states: [WorkItemStates()], priorities: [WorkItemPriorityModel()], sourceTypes: [WorkItemSourceTypeModel()], types: [WorkItemTypeModel()], createdDate: DateTimeRangeSelectorModel(from: Date(), to: Date()), modifiedDate: nil, duration: Int64RangeSelectorModel(from: 123, to: 123), medianDuration: nil, isAutomated: false, tags: ["tags_example"], excludeTags: ["excludeTags_example"], autoTestIds: [123], workItemVersionIds: [123], links: WorkItemLinkFilterModel(types: [LinkType()], title: "title_example", urls: ["urls_example"], onlyWithoutLinks: false), externalMetadata: WorkItemExternalMetadataFilterModel(ids: [WorkItemExternalMetadataFieldFilterModel(value: "value_example", externalServiceId: 123)], types: [nil], priorities: [nil], statuses: [nil], assignees: [nil])), extractionModel: WorkItemExtractionModel(projectIds: GuidExtractionModel(include: [123], exclude: [123]), ids: nil, sectionIds: nil)) // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project (optional)
-
-// Add test-points to TestPlan with sections
-TestPlansAPI.addTestPointsWithSections(id: id, workItemSelectModel: workItemSelectModel) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String** | Test plan internal (guid format) or global (int format) identifier | 
- **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md) | Filter object to retrieve work items for test-suite&#39;s project | [optional] 
-
-### Return type
-
-Void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **addWorkItemsWithSections**
-```swift
-    open class func addWorkItemsWithSections(id: String, requestBody: Set<UUID>? = nil, completion: @escaping (_ data: Void?, _ error: Error?) -> Void)
-```
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
- Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import TestitApiClient
-
-let id = "id_example" // String | Test plan internal (guid format) or global (int format) identifier
-let requestBody = [123] // Set<UUID> |  (optional)
-
-// Add WorkItems to TestPlan with Sections as TestSuites
-TestPlansAPI.addWorkItemsWithSections(id: id, requestBody: requestBody) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String** | Test plan internal (guid format) or global (int format) identifier | 
- **requestBody** | [**Set&lt;UUID&gt;**](UUID.md) |  | [optional] 
-
-### Return type
-
-Void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apiV2TestPlansIdAnalyticsGet**
 ```swift
@@ -305,7 +200,7 @@ import TestitApiClient
 
 let id = "id_example" // String | Test plan internal (guid format) or global (int format) identifier
 let timeZoneOffsetInMinutes = 987 // Int64 |  (optional)
-let getXlsxTestPointsByTestPlanApiModel = GetXlsxTestPointsByTestPlanApiModel(includeName: false, includeSection: false, includePriority: false, includeSourceType: false, includeAutomated: false, includeStatus: false, includeDuration: false, includeCreationDate: false, includeAuthor: false, includeModificationDate: false, includeModifiedBy: false, includeTags: false, includeIterations: false, customAttributesIds: [123], filter: TestPlanTestPointsSearchApiModel(testSuiteIds: [123], workItemGlobalIds: [123], workItemMedianDuration: Int64RangeSelectorModel(from: 123, to: 123), statuses: [TestPointStatus()], statusCodes: ["statusCodes_example"], priorities: [WorkItemPriorityModel()], isAutomated: false, name: "name_example", configurationIds: [123], testerIds: [123], duration: nil, sectionIds: [123], createdDate: DateTimeRangeSelectorModel(from: Date(), to: Date()), createdByIds: [123], modifiedDate: nil, modifiedByIds: [123], tags: ["tags_example"], excludeTags: ["excludeTags_example"], attributes: "TODO", workItemCreatedDate: nil, workItemCreatedByIds: [123], workItemModifiedDate: nil, workItemModifiedByIds: [123]), order: [Order(field: "field_example", direction: ListSortDirection())], configurationIds: [123]) // GetXlsxTestPointsByTestPlanApiModel |  (optional)
+let getXlsxTestPointsByTestPlanApiModel = GetXlsxTestPointsByTestPlanApiModel(includeName: false, includeSection: false, includePriority: false, includeSourceType: false, includeAutomated: false, includeStatus: false, includeDuration: false, includeCreationDate: false, includeAuthor: false, includeModificationDate: false, includeModifiedBy: false, includeTags: false, includeIterations: false, customAttributesIds: [123], filter: TestPlanTestPointsSearchApiModel(testSuiteIds: [123], workItemGlobalIds: [123], workItemMedianDuration: Int64RangeSelectorModel(from: 123, to: 123), statuses: [TestPointStatus()], statusCodes: ["statusCodes_example"], priorities: [WorkItemPriorityModel()], isAutomated: false, name: "name_example", configurationIds: [123], testerIds: [123], duration: nil, sectionIds: [123], createdDate: DateTimeRangeSelectorModel(from: Date(), to: Date()), createdByIds: [123], modifiedDate: nil, modifiedByIds: [123], tags: ["tags_example"], excludeTags: ["excludeTags_example"], attributes: "TODO", workItemCreatedDate: nil, workItemCreatedByIds: [123], workItemModifiedDate: nil, workItemModifiedByIds: [123], inquiryFilter: IFilter(filters: [nil], _operator: CollectionOperator(), value: JsonElement(valueKind: JsonValueKind()), field: "field_example", filter: nil)), order: [Order(field: "field_example", direction: ListSortDirection())], configurationIds: [123]) // GetXlsxTestPointsByTestPlanApiModel |  (optional)
 
 // Export TestPoints from TestPlan in xls format
 TestPlansAPI.apiV2TestPlansIdExportTestPointsXlsxPost(id: id, timeZoneOffsetInMinutes: timeZoneOffsetInMinutes, getXlsxTestPointsByTestPlanApiModel: getXlsxTestPointsByTestPlanApiModel) { (response, error) in
@@ -607,68 +502,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**TestPlanSummaryModel**](TestPlanSummaryModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **apiV2TestPlansIdTestPointsLastResultsGet**
-```swift
-    open class func apiV2TestPlansIdTestPointsLastResultsGet(id: String, testerId: UUID? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, completion: @escaping (_ data: [TestPointWithLastResultResponseModel]?, _ error: Error?) -> Void)
-```
-
-Get TestPoints with last result from TestPlan
-
- Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import TestitApiClient
-
-let id = "id_example" // String | Test plan internal (guid format) or global (int format) identifier
-let testerId = 987 // UUID |  (optional)
-let skip = 987 // Int | Amount of items to be skipped (offset) (optional)
-let take = 987 // Int | Amount of items to be taken (limit) (optional)
-let orderBy = "orderBy_example" // String | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-let searchField = "searchField_example" // String | Property name for searching (optional)
-let searchValue = "searchValue_example" // String | Value for searching (optional)
-
-// Get TestPoints with last result from TestPlan
-TestPlansAPI.apiV2TestPlansIdTestPointsLastResultsGet(id: id, testerId: testerId, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String** | Test plan internal (guid format) or global (int format) identifier | 
- **testerId** | **UUID** |  | [optional] 
- **skip** | **Int** | Amount of items to be skipped (offset) | [optional] 
- **take** | **Int** | Amount of items to be taken (limit) | [optional] 
- **orderBy** | **String** | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional] 
- **searchField** | **String** | Property name for searching | [optional] 
- **searchValue** | **String** | Value for searching | [optional] 
-
-### Return type
-
-[**[TestPointWithLastResultResponseModel]**](TestPointWithLastResultResponseModel.md)
 
 ### Authorization
 
@@ -1117,12 +950,12 @@ Name | Type | Description  | Notes
 
 # **clone**
 ```swift
-    open class func clone(id: String, completion: @escaping (_ data: TestPlanModel?, _ error: Error?) -> Void)
+    open class func clone(id: String, cloneTestPlanApiModel: CloneTestPlanApiModel? = nil, completion: @escaping (_ data: TestPlanModel?, _ error: Error?) -> Void)
 ```
 
 Clone TestPlan
 
- Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+ Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
 
 ### Example
 ```swift
@@ -1130,9 +963,10 @@ Clone TestPlan
 import TestitApiClient
 
 let id = "id_example" // String | Test plan internal (guid format) or global (int format) identifier
+let cloneTestPlanApiModel = CloneTestPlanApiModel(keepTesters: false) // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
 
 // Clone TestPlan
-TestPlansAPI.clone(id: id) { (response, error) in
+TestPlansAPI.clone(id: id, cloneTestPlanApiModel: cloneTestPlanApiModel) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1149,6 +983,7 @@ TestPlansAPI.clone(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Test plan internal (guid format) or global (int format) identifier | 
+ **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md) | Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional] 
 
 ### Return type
 
@@ -1160,7 +995,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1229,7 +1064,7 @@ Create TestPlan
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import TestitApiClient
 
-let createTestPlanApiModel = CreateTestPlanApiModel(tags: [TagApiModel(name: "name_example")], name: "name_example", startDate: Date(), endDate: Date(), description: "description_example", build: "build_example", projectId: 123, productName: "productName_example", hasAutomaticDurationTimer: false, attributes: "TODO", testSuite: TestSuiteTestPlanApiModel(name: "name_example", configurationIds: [123], type: TestSuiteType(), saveStructure: false, workItemsSelector: WorkItemSelectModel(filter: WorkItemFilterModel(nameOrId: "nameOrId_example", includeIds: [123], excludeIds: [123], projectIds: [123], name: "name_example", ids: [123], globalIds: [123], attributes: "TODO", isDeleted: false, sectionIds: [123], createdByIds: [123], modifiedByIds: [123], states: [WorkItemStates()], priorities: [WorkItemPriorityModel()], sourceTypes: [WorkItemSourceTypeModel()], types: [WorkItemTypeModel()], createdDate: DateTimeRangeSelectorModel(from: Date(), to: Date()), modifiedDate: nil, duration: Int64RangeSelectorModel(from: 123, to: 123), medianDuration: nil, isAutomated: false, tags: ["tags_example"], excludeTags: ["excludeTags_example"], autoTestIds: [123], workItemVersionIds: [123], links: WorkItemLinkFilterModel(types: [LinkType()], title: "title_example", urls: ["urls_example"], onlyWithoutLinks: false), externalMetadata: WorkItemExternalMetadataFilterModel(ids: [WorkItemExternalMetadataFieldFilterModel(value: "value_example", externalServiceId: 123)], types: [nil], priorities: [nil], statuses: [nil], assignees: [nil])), extractionModel: WorkItemExtractionModel(projectIds: GuidExtractionModel(include: [123], exclude: [123]), ids: nil, sectionIds: nil)))) // CreateTestPlanApiModel |  (optional)
+let createTestPlanApiModel = CreateTestPlanApiModel(tags: [TagApiModel(name: "name_example")], name: "name_example", startDate: Date(), endDate: Date(), description: "description_example", build: "build_example", projectId: 123, productName: "productName_example", hasAutomaticDurationTimer: false, attributes: "TODO", url: "url_example", bindDefectsToExternalIssueEnabled: false, testSuite: TestSuiteTestPlanApiModel(name: "name_example", configurationIds: [123], type: TestSuiteType(), saveStructure: false, workItemsSelector: WorkItemSelectModel(filter: WorkItemFilterModel(nameOrId: "nameOrId_example", includeIds: [123], excludeIds: [123], projectIds: [123], name: "name_example", ids: [123], globalIds: [123], attributes: "TODO", isDeleted: false, sectionIds: [123], namespaceIds: [123], createdByIds: [123], modifiedByIds: [123], states: [WorkItemStates()], priorities: [WorkItemPriorityModel()], sourceTypes: [WorkItemSourceTypeModel()], types: [WorkItemTypeModel()], createdDate: DateTimeRangeSelectorModel(from: Date(), to: Date()), modifiedDate: nil, duration: Int64RangeSelectorModel(from: 123, to: 123), medianDuration: nil, isAutomated: false, tags: ["tags_example"], excludeTags: ["excludeTags_example"], autoTestIds: [123], workItemVersionIds: [123], links: WorkItemLinkFilterModel(types: [LinkType()], title: "title_example", urls: ["urls_example"], onlyWithoutLinks: false), externalMetadata: WorkItemExternalMetadataFilterModel(ids: [WorkItemExternalMetadataFieldFilterModel(value: "value_example", externalServiceId: 123)], types: [nil], priorities: [nil], statuses: [nil], assignees: [nil]), externalId: "externalId_example", parameterNames: ["parameterNames_example"], inquiryFilter: IFilter(filters: [nil], _operator: CollectionOperator(), value: JsonElement(valueKind: JsonValueKind()), field: "field_example", filter: nil)), extractionModel: WorkItemExtractionModel(projectIds: GuidExtractionModel(include: [123], exclude: [123]), ids: nil, sectionIds: nil)))) // CreateTestPlanApiModel |  (optional)
 
 // Create TestPlan
 TestPlansAPI.createTestPlan(createTestPlanApiModel: createTestPlanApiModel) { (response, error) in
@@ -1627,7 +1462,7 @@ Update TestPlan
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import TestitApiClient
 
-let updateTestPlanApiModel = UpdateTestPlanApiModel(id: 123, lockedById: 123, name: "name_example", startDate: Date(), endDate: Date(), description: "description_example", build: "build_example", projectId: 123, productName: "productName_example", hasAutomaticDurationTimer: false, attributes: "TODO", tags: [TagApiModel(name: "name_example")]) // UpdateTestPlanApiModel |  (optional)
+let updateTestPlanApiModel = UpdateTestPlanApiModel(id: 123, lockedById: 123, name: "name_example", startDate: Date(), endDate: Date(), description: "description_example", build: "build_example", projectId: 123, productName: "productName_example", hasAutomaticDurationTimer: false, attributes: "TODO", tags: [TagApiModel(name: "name_example")], url: "url_example", bindDefectsToExternalIssueEnabled: false) // UpdateTestPlanApiModel |  (optional)
 
 // Update TestPlan
 TestPlansAPI.updateTestPlan(updateTestPlanApiModel: updateTestPlanApiModel) { (response, error) in

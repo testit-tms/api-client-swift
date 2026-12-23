@@ -13,119 +13,6 @@ import AnyCodable
 open class TestPlansAPI {
 
     /**
-     Add test-points to TestPlan with sections
-     
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter workItemSelectModel: (body) Filter object to retrieve work items for test-suite&#39;s project (optional)
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    @discardableResult
-    open class func addTestPointsWithSections(id: String, workItemSelectModel: WorkItemSelectModel? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: Void?, _ error: Error?) -> Void)) -> RequestTask {
-        return addTestPointsWithSectionsWithRequestBuilder(id: id, workItemSelectModel: workItemSelectModel).execute(apiResponseQueue) { result in
-            switch result {
-            case .success:
-                completion((), nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Add test-points to TestPlan with sections
-     - POST /api/v2/testPlans/{id}/test-points/withSections
-     - API Key:
-       - type: apiKey Authorization (HEADER)
-       - name: PrivateToken
-     - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter workItemSelectModel: (body) Filter object to retrieve work items for test-suite&#39;s project (optional)
-     - returns: RequestBuilder<Void> 
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    open class func addTestPointsWithSectionsWithRequestBuilder(id: String, workItemSelectModel: WorkItemSelectModel? = nil) -> RequestBuilder<Void> {
-        var localVariablePath = "/api/v2/testPlans/{id}/test-points/withSections"
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: workItemSelectModel)
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            "Content-Type": "application/json",
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TestitApiClientAPI.requestBuilderFactory.getNonDecodableBuilder()
-
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
-    }
-
-    /**
-     Add WorkItems to TestPlan with Sections as TestSuites
-     
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter requestBody: (body)  (optional)
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    @discardableResult
-    open class func addWorkItemsWithSections(id: String, requestBody: Set<UUID>? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: Void?, _ error: Error?) -> Void)) -> RequestTask {
-        return addWorkItemsWithSectionsWithRequestBuilder(id: id, requestBody: requestBody).execute(apiResponseQueue) { result in
-            switch result {
-            case .success:
-                completion((), nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Add WorkItems to TestPlan with Sections as TestSuites
-     - POST /api/v2/testPlans/{id}/workItems/withSections
-     -  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-     - API Key:
-       - type: apiKey Authorization (HEADER)
-       - name: PrivateToken
-     - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter requestBody: (body)  (optional)
-     - returns: RequestBuilder<Void> 
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    open class func addWorkItemsWithSectionsWithRequestBuilder(id: String, requestBody: Set<UUID>? = nil) -> RequestBuilder<Void> {
-        var localVariablePath = "/api/v2/testPlans/{id}/workItems/withSections"
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            "Content-Type": "application/json",
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TestitApiClientAPI.requestBuilderFactory.getNonDecodableBuilder()
-
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
-    }
-
-    /**
      Get analytics by TestPlan
      
      - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
@@ -658,82 +545,6 @@ open class TestPlansAPI {
     }
 
     /**
-     Get TestPoints with last result from TestPlan
-     
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter testerId: (query)  (optional)
-     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
-     - parameter take: (query) Amount of items to be taken (limit) (optional)
-     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     - parameter searchField: (query) Property name for searching (optional)
-     - parameter searchValue: (query) Value for searching (optional)
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    @discardableResult
-    open class func apiV2TestPlansIdTestPointsLastResultsGet(id: String, testerId: UUID? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: [TestPointWithLastResultResponseModel]?, _ error: Error?) -> Void)) -> RequestTask {
-        return apiV2TestPlansIdTestPointsLastResultsGetWithRequestBuilder(id: id, testerId: testerId, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue).execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Get TestPoints with last result from TestPlan
-     - GET /api/v2/testPlans/{id}/testPoints/lastResults
-     -  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-     - API Key:
-       - type: apiKey Authorization (HEADER)
-       - name: PrivateToken
-     - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
-     - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
-     - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
-     - parameter testerId: (query)  (optional)
-     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
-     - parameter take: (query) Amount of items to be taken (limit) (optional)
-     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     - parameter searchField: (query) Property name for searching (optional)
-     - parameter searchValue: (query) Value for searching (optional)
-     - returns: RequestBuilder<[TestPointWithLastResultResponseModel]> 
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    open class func apiV2TestPlansIdTestPointsLastResultsGetWithRequestBuilder(id: String, testerId: UUID? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil) -> RequestBuilder<[TestPointWithLastResultResponseModel]> {
-        var localVariablePath = "/api/v2/testPlans/{id}/testPoints/lastResults"
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
-
-        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "testerId": (wrappedValue: testerId?.encodeToJSON(), isExplode: true),
-            "Skip": (wrappedValue: skip?.encodeToJSON(), isExplode: true),
-            "Take": (wrappedValue: take?.encodeToJSON(), isExplode: true),
-            "OrderBy": (wrappedValue: orderBy?.encodeToJSON(), isExplode: true),
-            "SearchField": (wrappedValue: searchField?.encodeToJSON(), isExplode: true),
-            "SearchValue": (wrappedValue: searchValue?.encodeToJSON(), isExplode: true),
-        ])
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<[TestPointWithLastResultResponseModel]>.Type = TestitApiClientAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
-    }
-
-    /**
      Reset TestPoints status of TestPlan
      
      - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
@@ -1221,12 +1032,13 @@ open class TestPlansAPI {
      Clone TestPlan
      
      - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
+     - parameter cloneTestPlanApiModel: (body) Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func clone(id: String, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: TestPlanModel?, _ error: Error?) -> Void)) -> RequestTask {
-        return cloneWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func clone(id: String, cloneTestPlanApiModel: CloneTestPlanApiModel? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: TestPlanModel?, _ error: Error?) -> Void)) -> RequestTask {
+        return cloneWithRequestBuilder(id: id, cloneTestPlanApiModel: cloneTestPlanApiModel).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1239,7 +1051,7 @@ open class TestPlansAPI {
     /**
      Clone TestPlan
      - POST /api/v2/testPlans/{id}/clone
-     -  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+     -  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
      - API Key:
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
@@ -1247,20 +1059,21 @@ open class TestPlansAPI {
        - type: apiKey backoffice 
        - name: Identity.Application
      - parameter id: (path) Test plan internal (guid format) or global (int format) identifier 
+     - parameter cloneTestPlanApiModel: (body) Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
      - returns: RequestBuilder<TestPlanModel> 
      */
-    open class func cloneWithRequestBuilder(id: String) -> RequestBuilder<TestPlanModel> {
+    open class func cloneWithRequestBuilder(id: String, cloneTestPlanApiModel: CloneTestPlanApiModel? = nil) -> RequestBuilder<TestPlanModel> {
         var localVariablePath = "/api/v2/testPlans/{id}/clone"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: cloneTestPlanApiModel)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: Any?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

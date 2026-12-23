@@ -12,6 +12,7 @@ import AnyCodable
 
 public struct TestPlanModel: Codable, JSONEncodable, Hashable {
 
+    static let urlRule = StringRule(minLength: 0, maxLength: 2000, pattern: nil)
     static let nameRule = StringRule(minLength: 0, maxLength: 450, pattern: nil)
     static let descriptionRule = StringRule(minLength: 0, maxLength: 100000, pattern: nil)
     static let buildRule = StringRule(minLength: 0, maxLength: 450, pattern: nil)
@@ -32,6 +33,9 @@ public struct TestPlanModel: Codable, JSONEncodable, Hashable {
     public var id: UUID
     public var lockedById: UUID?
     public var tags: [TagModel]?
+    public var url: String?
+    /** Null does not change the setting, false disables the linking */
+    public var bindDefectsToExternalIssueEnabled: Bool?
     public var name: String
     /** Used for analytics */
     public var startDate: Date?
@@ -44,7 +48,7 @@ public struct TestPlanModel: Codable, JSONEncodable, Hashable {
     public var hasAutomaticDurationTimer: Bool?
     public var attributes: [String: AnyCodable]
 
-    public init(status: TestPlanStatusModel, startedOn: Date? = nil, completedOn: Date? = nil, createdDate: Date? = nil, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, isDeleted: Bool, lockedDate: Date? = nil, id: UUID, lockedById: UUID? = nil, tags: [TagModel]? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable]) {
+    public init(status: TestPlanStatusModel, startedOn: Date? = nil, completedOn: Date? = nil, createdDate: Date? = nil, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, isDeleted: Bool, lockedDate: Date? = nil, id: UUID, lockedById: UUID? = nil, tags: [TagModel]? = nil, url: String? = nil, bindDefectsToExternalIssueEnabled: Bool? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable]) {
         self.status = status
         self.startedOn = startedOn
         self.completedOn = completedOn
@@ -58,6 +62,8 @@ public struct TestPlanModel: Codable, JSONEncodable, Hashable {
         self.id = id
         self.lockedById = lockedById
         self.tags = tags
+        self.url = url
+        self.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled
         self.name = name
         self.startDate = startDate
         self.endDate = endDate
@@ -83,6 +89,8 @@ public struct TestPlanModel: Codable, JSONEncodable, Hashable {
         case id
         case lockedById
         case tags
+        case url
+        case bindDefectsToExternalIssueEnabled
         case name
         case startDate
         case endDate
@@ -111,6 +119,8 @@ public struct TestPlanModel: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(lockedById, forKey: .lockedById)
         try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(url, forKey: .url)
+        try container.encodeIfPresent(bindDefectsToExternalIssueEnabled, forKey: .bindDefectsToExternalIssueEnabled)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(startDate, forKey: .startDate)
         try container.encodeIfPresent(endDate, forKey: .endDate)

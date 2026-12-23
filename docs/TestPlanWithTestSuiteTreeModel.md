@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **id** | **UUID** |  | 
 **lockedById** | **UUID** |  | [optional] 
 **tags** | [TagModel] |  | [optional] 
+**url** | **String** |  | [optional] 
+**bindDefectsToExternalIssueEnabled** | **Bool** | Null does not change the setting, false disables the linking | [optional] 
 **name** | **String** |  | 
 **startDate** | **Date** | Used for analytics | [optional] 
 **endDate** | **Date** | Used for analytics | [optional] 

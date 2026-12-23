@@ -19,6 +19,7 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
     static let idsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let globalIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let sectionIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
+    static let namespaceIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let createdByIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let modifiedByIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let statesRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
@@ -29,6 +30,7 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
     static let excludeTagsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let autoTestIdsRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     static let layersRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
+    static let layerSourcesRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     /** Name or identifier (UUID) of work item */
     public var nameOrId: String?
     /** Collection of identifiers of work items which need to be included in result regardless of filtering */
@@ -49,6 +51,8 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
     public var isDeleted: Bool?
     /** Collection of section identifiers */
     public var sectionIds: Set<UUID>?
+    /** Collection of namespace identifiers */
+    public var namespaceIds: Set<UUID>?
     /** Collection of identifiers of users who created work item */
     public var createdByIds: Set<UUID>?
     /** Collection of identifiers of users who applied last modification to work item */
@@ -85,8 +89,16 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
     public var externalMetadata: WorkItemExternalMetadataFilterApiModel?
     /** Specifies auto test case layers to search for */
     public var layers: Set<String>?
+    /** Specifies list of auto test case layer sources to search for */
+    public var layerSources: Set<LayerSource>?
+    /** External identifier of the work item */
+    public var externalId: String?
+    /** Collection of work item parameter names to search for */
+    public var parameterNames: [String]?
+    /** Inquiry filter over work item */
+    public var inquiryFilter: IFilter?
 
-    public init(nameOrId: String? = nil, includeIds: Set<UUID>? = nil, excludeIds: Set<UUID>? = nil, projectIds: Set<UUID>? = nil, name: String? = nil, ids: Set<UUID>? = nil, globalIds: Set<Int64>? = nil, attributes: [String: Set<String>]? = nil, isDeleted: Bool? = nil, sectionIds: Set<UUID>? = nil, createdByIds: Set<UUID>? = nil, modifiedByIds: Set<UUID>? = nil, states: Set<WorkItemStates>? = nil, priorities: Set<WorkItemPriorityModel>? = nil, sourceTypes: Set<WorkItemSourceTypeModel>? = nil, types: Set<WorkItemTypeModel>? = nil, createdDate: DateTimeRangeSelectorModel? = nil, modifiedDate: DateTimeRangeSelectorModel? = nil, duration: Int32RangeSelectorModel? = nil, medianDuration: Int64RangeSelectorModel? = nil, isAutomated: Bool? = nil, tags: Set<String>? = nil, excludeTags: Set<String>? = nil, autoTestIds: Set<UUID>? = nil, workItemVersionIds: [UUID]? = nil, links: WorkItemLinkFilterApiModel? = nil, externalMetadata: WorkItemExternalMetadataFilterApiModel? = nil, layers: Set<String>? = nil) {
+    public init(nameOrId: String? = nil, includeIds: Set<UUID>? = nil, excludeIds: Set<UUID>? = nil, projectIds: Set<UUID>? = nil, name: String? = nil, ids: Set<UUID>? = nil, globalIds: Set<Int64>? = nil, attributes: [String: Set<String>]? = nil, isDeleted: Bool? = nil, sectionIds: Set<UUID>? = nil, namespaceIds: Set<UUID>? = nil, createdByIds: Set<UUID>? = nil, modifiedByIds: Set<UUID>? = nil, states: Set<WorkItemStates>? = nil, priorities: Set<WorkItemPriorityModel>? = nil, sourceTypes: Set<WorkItemSourceTypeModel>? = nil, types: Set<WorkItemTypeModel>? = nil, createdDate: DateTimeRangeSelectorModel? = nil, modifiedDate: DateTimeRangeSelectorModel? = nil, duration: Int32RangeSelectorModel? = nil, medianDuration: Int64RangeSelectorModel? = nil, isAutomated: Bool? = nil, tags: Set<String>? = nil, excludeTags: Set<String>? = nil, autoTestIds: Set<UUID>? = nil, workItemVersionIds: [UUID]? = nil, links: WorkItemLinkFilterApiModel? = nil, externalMetadata: WorkItemExternalMetadataFilterApiModel? = nil, layers: Set<String>? = nil, layerSources: Set<LayerSource>? = nil, externalId: String? = nil, parameterNames: [String]? = nil, inquiryFilter: IFilter? = nil) {
         self.nameOrId = nameOrId
         self.includeIds = includeIds
         self.excludeIds = excludeIds
@@ -97,6 +109,7 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         self.attributes = attributes
         self.isDeleted = isDeleted
         self.sectionIds = sectionIds
+        self.namespaceIds = namespaceIds
         self.createdByIds = createdByIds
         self.modifiedByIds = modifiedByIds
         self.states = states
@@ -115,6 +128,10 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         self.links = links
         self.externalMetadata = externalMetadata
         self.layers = layers
+        self.layerSources = layerSources
+        self.externalId = externalId
+        self.parameterNames = parameterNames
+        self.inquiryFilter = inquiryFilter
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -128,6 +145,7 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         case attributes
         case isDeleted
         case sectionIds
+        case namespaceIds
         case createdByIds
         case modifiedByIds
         case states
@@ -146,6 +164,10 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         case links
         case externalMetadata
         case layers
+        case layerSources
+        case externalId
+        case parameterNames
+        case inquiryFilter
     }
 
     // Encodable protocol methods
@@ -162,6 +184,7 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(attributes, forKey: .attributes)
         try container.encodeIfPresent(isDeleted, forKey: .isDeleted)
         try container.encodeIfPresent(sectionIds, forKey: .sectionIds)
+        try container.encodeIfPresent(namespaceIds, forKey: .namespaceIds)
         try container.encodeIfPresent(createdByIds, forKey: .createdByIds)
         try container.encodeIfPresent(modifiedByIds, forKey: .modifiedByIds)
         try container.encodeIfPresent(states, forKey: .states)
@@ -180,6 +203,10 @@ public struct WorkItemFilterApiModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(links, forKey: .links)
         try container.encodeIfPresent(externalMetadata, forKey: .externalMetadata)
         try container.encodeIfPresent(layers, forKey: .layers)
+        try container.encodeIfPresent(layerSources, forKey: .layerSources)
+        try container.encodeIfPresent(externalId, forKey: .externalId)
+        try container.encodeIfPresent(parameterNames, forKey: .parameterNames)
+        try container.encodeIfPresent(inquiryFilter, forKey: .inquiryFilter)
     }
 }
 

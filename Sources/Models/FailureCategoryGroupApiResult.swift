@@ -19,7 +19,7 @@ public struct FailureCategoryGroupApiResult: Codable, JSONEncodable, Hashable {
     /** Group entries count */
     public var count: Int
 
-    public init(fieldValue: AnyCodable? = nil, displayFieldValue: AnyCodable? = nil, count: Int) {
+    public init(fieldValue: AnyCodable?, displayFieldValue: AnyCodable?, count: Int) {
         self.fieldValue = fieldValue
         self.displayFieldValue = displayFieldValue
         self.count = count
@@ -35,8 +35,8 @@ public struct FailureCategoryGroupApiResult: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(fieldValue, forKey: .fieldValue)
-        try container.encodeIfPresent(displayFieldValue, forKey: .displayFieldValue)
+        try container.encode(fieldValue, forKey: .fieldValue)
+        try container.encode(displayFieldValue, forKey: .displayFieldValue)
         try container.encode(count, forKey: .count)
     }
 }

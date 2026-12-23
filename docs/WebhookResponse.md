@@ -3,9 +3,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uri** | **String** |  | [optional] 
+**uri** | **String** |  | 
 **statusCode** | **Int** |  | 
-**requestBody** | **String** |  | [optional] 
+**requestBody** | **String** |  | 
 **requestMeta** | **String** |  | 
 **responseBody** | **String** |  | 
 **responseMeta** | **String** |  | 

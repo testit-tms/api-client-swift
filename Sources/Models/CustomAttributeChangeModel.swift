@@ -18,7 +18,7 @@ public struct CustomAttributeChangeModel: Codable, JSONEncodable, Hashable {
     public var oldValue: AnyCodable?
     public var newValue: AnyCodable?
 
-    public init(type: String? = nil, oldAttributeName: String? = nil, newAttributeName: String? = nil, oldValue: AnyCodable? = nil, newValue: AnyCodable? = nil) {
+    public init(type: String? = nil, oldAttributeName: String? = nil, newAttributeName: String? = nil, oldValue: AnyCodable?, newValue: AnyCodable?) {
         self.type = type
         self.oldAttributeName = oldAttributeName
         self.newAttributeName = newAttributeName
@@ -41,8 +41,8 @@ public struct CustomAttributeChangeModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(oldAttributeName, forKey: .oldAttributeName)
         try container.encodeIfPresent(newAttributeName, forKey: .newAttributeName)
-        try container.encodeIfPresent(oldValue, forKey: .oldValue)
-        try container.encodeIfPresent(newValue, forKey: .newValue)
+        try container.encode(oldValue, forKey: .oldValue)
+        try container.encode(newValue, forKey: .newValue)
     }
 }
 

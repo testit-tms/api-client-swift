@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **entityTypeName** | [**WorkItemTypeModel**](WorkItemTypeModel.md) |  | 
 **isAutomated** | **Bool** |  | 
 **autoTests** | [AutoTestModel] |  | [optional] 
+**relatedWorkItems** | [RelatedTestCaseResult] |  | [optional] 
 **attachments** | [AttachmentModel] |  | [optional] 
 **sectionPreconditionSteps** | [StepModel] |  | [optional] 
 **sectionPostconditionSteps** | [StepModel] |  | [optional] 
@@ -22,6 +23,9 @@ Name | Type | Description | Notes
 **createdById** | **UUID** |  | 
 **modifiedById** | **UUID** |  | [optional] 
 **globalId** | **Int64** |  | 
+**externalId** | **String** |  | [optional] 
+**namespace** | **String** |  | [optional] 
+**mustBeApproved** | **Bool** |  | [optional] 
 **id** | **UUID** |  | 
 **sectionId** | **UUID** |  | 
 **description** | **String** |  | [optional] 

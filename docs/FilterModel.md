@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **modifiedById** | **UUID** |  | [optional] 
 **data** | [**WorkItemSearchQueryModel**](WorkItemSearchQueryModel.md) |  | [optional] 
 **projectId** | **UUID** |  | 
-**fieldsToShow** | **AnyCodable** |  | [optional] 
+**fieldsToShow** | **AnyCodable** |  | 
 **name** | **String** |  | 
 **id** | **UUID** | Unique ID of the entity | 
 **isDeleted** | **Bool** | Indicates if the entity is deleted | 

@@ -123,7 +123,7 @@ Void (empty response body)
 
 # **apiV2ParametersGroupsGet**
 ```swift
-    open class func apiV2ParametersGroupsGet(parameterKeyIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, completion: @escaping (_ data: [ParameterGroupApiResult]?, _ error: Error?) -> Void)
+    open class func apiV2ParametersGroupsGet(workItemParameterIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, completion: @escaping (_ data: [ParameterGroupApiResult]?, _ error: Error?) -> Void)
 ```
 
 Get parameters as group
@@ -135,7 +135,7 @@ Get parameters as group
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import TestitApiClient
 
-let parameterKeyIds = [123] // Set<UUID> |  (optional)
+let workItemParameterIds = [123] // Set<UUID> |  (optional)
 let name = "name_example" // String |  (optional)
 let isDeleted = true // Bool |  (optional)
 let projectIds = [123] // [UUID] |  (optional)
@@ -146,7 +146,7 @@ let searchField = "searchField_example" // String | Property name for searching 
 let searchValue = "searchValue_example" // String | Value for searching (optional)
 
 // Get parameters as group
-ParametersAPI.apiV2ParametersGroupsGet(parameterKeyIds: parameterKeyIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue) { (response, error) in
+ParametersAPI.apiV2ParametersGroupsGet(workItemParameterIds: workItemParameterIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -162,7 +162,7 @@ ParametersAPI.apiV2ParametersGroupsGet(parameterKeyIds: parameterKeyIds, name: n
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **parameterKeyIds** | [**Set&lt;UUID&gt;**](UUID.md) |  | [optional] 
+ **workItemParameterIds** | [**Set&lt;UUID&gt;**](UUID.md) |  | [optional] 
  **name** | **String** |  | [optional] 
  **isDeleted** | **Bool** |  | [optional] 
  **projectIds** | [**[UUID]**](UUID.md) |  | [optional] 

@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**value** | **AnyCodable** |  | [optional] 
+**value** | **AnyCodable** |  | 
 **path** | **String** |  | [optional] 
 **op** | **String** |  | [optional] 
 **from** | **String** |  | [optional] 

@@ -16,7 +16,7 @@ public struct WorkItemGroupModel: Codable, JSONEncodable, Hashable {
     public var size: Int
     public var workItems: [WorkItemShortModel]
 
-    public init(key: AnyCodable? = nil, size: Int, workItems: [WorkItemShortModel]) {
+    public init(key: AnyCodable?, size: Int, workItems: [WorkItemShortModel]) {
         self.key = key
         self.size = size
         self.workItems = workItems
@@ -32,7 +32,7 @@ public struct WorkItemGroupModel: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(key, forKey: .key)
+        try container.encode(key, forKey: .key)
         try container.encode(size, forKey: .size)
         try container.encode(workItems, forKey: .workItems)
     }

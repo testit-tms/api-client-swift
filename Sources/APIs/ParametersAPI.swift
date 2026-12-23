@@ -119,7 +119,7 @@ open class ParametersAPI {
     /**
      Get parameters as group
      
-     - parameter parameterKeyIds: (query)  (optional)
+     - parameter workItemParameterIds: (query)  (optional)
      - parameter name: (query)  (optional)
      - parameter isDeleted: (query)  (optional)
      - parameter projectIds: (query)  (optional)
@@ -133,8 +133,8 @@ open class ParametersAPI {
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func apiV2ParametersGroupsGet(parameterKeyIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: [ParameterGroupApiResult]?, _ error: Error?) -> Void)) -> RequestTask {
-        return apiV2ParametersGroupsGetWithRequestBuilder(parameterKeyIds: parameterKeyIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue).execute(apiResponseQueue) { result in
+    open class func apiV2ParametersGroupsGet(workItemParameterIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: [ParameterGroupApiResult]?, _ error: Error?) -> Void)) -> RequestTask {
+        return apiV2ParametersGroupsGetWithRequestBuilder(workItemParameterIds: workItemParameterIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -155,7 +155,7 @@ open class ParametersAPI {
        - type: apiKey backoffice 
        - name: Identity.Application
      - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
-     - parameter parameterKeyIds: (query)  (optional)
+     - parameter workItemParameterIds: (query)  (optional)
      - parameter name: (query)  (optional)
      - parameter isDeleted: (query)  (optional)
      - parameter projectIds: (query)  (optional)
@@ -167,14 +167,14 @@ open class ParametersAPI {
      - returns: RequestBuilder<[ParameterGroupApiResult]> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func apiV2ParametersGroupsGetWithRequestBuilder(parameterKeyIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil) -> RequestBuilder<[ParameterGroupApiResult]> {
+    open class func apiV2ParametersGroupsGetWithRequestBuilder(workItemParameterIds: Set<UUID>? = nil, name: String? = nil, isDeleted: Bool? = nil, projectIds: [UUID]? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil) -> RequestBuilder<[ParameterGroupApiResult]> {
         let localVariablePath = "/api/v2/parameters/groups"
         let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "parameterKeyIds": (wrappedValue: parameterKeyIds?.encodeToJSON(), isExplode: true),
+            "workItemParameterIds": (wrappedValue: workItemParameterIds?.encodeToJSON(), isExplode: true),
             "name": (wrappedValue: name?.encodeToJSON(), isExplode: true),
             "isDeleted": (wrappedValue: isDeleted?.encodeToJSON(), isExplode: true),
             "projectIds": (wrappedValue: projectIds?.encodeToJSON(), isExplode: true),

@@ -24,9 +24,11 @@ public struct TestPlanChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
     public var testResults: TestResultChangeViewModelChangedFieldViewModel?
     public var locking: BooleanChangedFieldViewModel?
     public var hasAutomaticDurationTimer: BooleanNullableChangedFieldViewModel?
+    public var url: StringChangedFieldViewModel?
+    public var bindDefectsToExternalIssueEnabled: BooleanNullableChangedFieldViewModel?
     public var attributes: [String: CustomAttributeChangeModel]?
 
-    public init(name: StringChangedFieldWithDiffsViewModel? = nil, description: StringChangedFieldWithDiffsViewModel? = nil, productName: StringChangedFieldWithDiffsViewModel? = nil, build: StringChangedFieldWithDiffsViewModel? = nil, period: PeriodViewModelChangedFieldViewModel? = nil, status: StringChangedFieldWithDiffsViewModel? = nil, tags: StringArrayChangedFieldViewModel? = nil, testSuite: TestSuiteChangeViewModelChangedFieldViewModel? = nil, testPoints: TestPointChangeViewModelChangedFieldViewModel? = nil, testResults: TestResultChangeViewModelChangedFieldViewModel? = nil, locking: BooleanChangedFieldViewModel? = nil, hasAutomaticDurationTimer: BooleanNullableChangedFieldViewModel? = nil, attributes: [String: CustomAttributeChangeModel]? = nil) {
+    public init(name: StringChangedFieldWithDiffsViewModel? = nil, description: StringChangedFieldWithDiffsViewModel? = nil, productName: StringChangedFieldWithDiffsViewModel? = nil, build: StringChangedFieldWithDiffsViewModel? = nil, period: PeriodViewModelChangedFieldViewModel? = nil, status: StringChangedFieldWithDiffsViewModel? = nil, tags: StringArrayChangedFieldViewModel? = nil, testSuite: TestSuiteChangeViewModelChangedFieldViewModel? = nil, testPoints: TestPointChangeViewModelChangedFieldViewModel? = nil, testResults: TestResultChangeViewModelChangedFieldViewModel? = nil, locking: BooleanChangedFieldViewModel? = nil, hasAutomaticDurationTimer: BooleanNullableChangedFieldViewModel? = nil, url: StringChangedFieldViewModel? = nil, bindDefectsToExternalIssueEnabled: BooleanNullableChangedFieldViewModel? = nil, attributes: [String: CustomAttributeChangeModel]? = nil) {
         self.name = name
         self.description = description
         self.productName = productName
@@ -39,6 +41,8 @@ public struct TestPlanChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         self.testResults = testResults
         self.locking = locking
         self.hasAutomaticDurationTimer = hasAutomaticDurationTimer
+        self.url = url
+        self.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled
         self.attributes = attributes
     }
 
@@ -55,6 +59,8 @@ public struct TestPlanChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         case testResults
         case locking
         case hasAutomaticDurationTimer
+        case url
+        case bindDefectsToExternalIssueEnabled
         case attributes
     }
 
@@ -74,6 +80,8 @@ public struct TestPlanChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(testResults, forKey: .testResults)
         try container.encodeIfPresent(locking, forKey: .locking)
         try container.encodeIfPresent(hasAutomaticDurationTimer, forKey: .hasAutomaticDurationTimer)
+        try container.encodeIfPresent(url, forKey: .url)
+        try container.encodeIfPresent(bindDefectsToExternalIssueEnabled, forKey: .bindDefectsToExternalIssueEnabled)
         try container.encodeIfPresent(attributes, forKey: .attributes)
     }
 }

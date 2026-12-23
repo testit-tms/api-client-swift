@@ -27,7 +27,7 @@ public struct ExternalFormFieldModel: Codable, JSONEncodable, Hashable {
     public var min: AnyCodable?
     public var max: AnyCodable?
 
-    public init(fieldId: String? = nil, fieldName: String? = nil, helpText: String? = nil, type: String? = nil, arrayValuesType: String? = nil, defaultValue: AnyCodable? = nil, isCustomValueAllowed: Bool, autoCompleteUrl: String? = nil, controlType: String? = nil, minLength: Double? = nil, maxLength: Double? = nil, isRequired: Bool? = nil, min: AnyCodable? = nil, max: AnyCodable? = nil) {
+    public init(fieldId: String? = nil, fieldName: String? = nil, helpText: String? = nil, type: String? = nil, arrayValuesType: String? = nil, defaultValue: AnyCodable?, isCustomValueAllowed: Bool, autoCompleteUrl: String? = nil, controlType: String? = nil, minLength: Double? = nil, maxLength: Double? = nil, isRequired: Bool? = nil, min: AnyCodable?, max: AnyCodable?) {
         self.fieldId = fieldId
         self.fieldName = fieldName
         self.helpText = helpText
@@ -70,15 +70,15 @@ public struct ExternalFormFieldModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(helpText, forKey: .helpText)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(arrayValuesType, forKey: .arrayValuesType)
-        try container.encodeIfPresent(defaultValue, forKey: .defaultValue)
+        try container.encode(defaultValue, forKey: .defaultValue)
         try container.encode(isCustomValueAllowed, forKey: .isCustomValueAllowed)
         try container.encodeIfPresent(autoCompleteUrl, forKey: .autoCompleteUrl)
         try container.encodeIfPresent(controlType, forKey: .controlType)
         try container.encodeIfPresent(minLength, forKey: .minLength)
         try container.encodeIfPresent(maxLength, forKey: .maxLength)
         try container.encodeIfPresent(isRequired, forKey: .isRequired)
-        try container.encodeIfPresent(min, forKey: .min)
-        try container.encodeIfPresent(max, forKey: .max)
+        try container.encode(min, forKey: .min)
+        try container.encode(max, forKey: .max)
     }
 }
 
