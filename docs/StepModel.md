@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **workItem** | [**SharedStepModel**](SharedStepModel.md) | Nested shared steps are allowed | [optional] 
+**steps** | [StepModel] | Filled for auto test cases from the linked autotest | [optional] 
 **id** | **UUID** |  | 
 **action** | **String** |  | [optional] 
 **expected** | **String** |  | [optional] 

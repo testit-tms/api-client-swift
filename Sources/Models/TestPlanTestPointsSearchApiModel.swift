@@ -60,8 +60,10 @@ public struct TestPlanTestPointsSearchApiModel: Codable, JSONEncodable, Hashable
     public var workItemModifiedDate: DateTimeRangeSelectorModel?
     /** Specifies a work item last editor IDs to search for */
     public var workItemModifiedByIds: [UUID]?
+    /** Specifies inquiry filter over result. */
+    public var inquiryFilter: IFilter?
 
-    public init(testSuiteIds: [UUID]? = nil, workItemGlobalIds: [Int64]? = nil, workItemMedianDuration: Int64RangeSelectorModel? = nil, statuses: [TestPointStatus]? = nil, statusCodes: [String]? = nil, priorities: [WorkItemPriorityModel]? = nil, isAutomated: Bool? = nil, name: String? = nil, configurationIds: [UUID]? = nil, testerIds: [UUID]? = nil, duration: Int64RangeSelectorModel? = nil, sectionIds: [UUID]? = nil, createdDate: DateTimeRangeSelectorModel? = nil, createdByIds: [UUID]? = nil, modifiedDate: DateTimeRangeSelectorModel? = nil, modifiedByIds: [UUID]? = nil, tags: [String]? = nil, excludeTags: [String]? = nil, attributes: [String: Set<String>]? = nil, workItemCreatedDate: DateTimeRangeSelectorModel? = nil, workItemCreatedByIds: [UUID]? = nil, workItemModifiedDate: DateTimeRangeSelectorModel? = nil, workItemModifiedByIds: [UUID]? = nil) {
+    public init(testSuiteIds: [UUID]? = nil, workItemGlobalIds: [Int64]? = nil, workItemMedianDuration: Int64RangeSelectorModel? = nil, statuses: [TestPointStatus]? = nil, statusCodes: [String]? = nil, priorities: [WorkItemPriorityModel]? = nil, isAutomated: Bool? = nil, name: String? = nil, configurationIds: [UUID]? = nil, testerIds: [UUID]? = nil, duration: Int64RangeSelectorModel? = nil, sectionIds: [UUID]? = nil, createdDate: DateTimeRangeSelectorModel? = nil, createdByIds: [UUID]? = nil, modifiedDate: DateTimeRangeSelectorModel? = nil, modifiedByIds: [UUID]? = nil, tags: [String]? = nil, excludeTags: [String]? = nil, attributes: [String: Set<String>]? = nil, workItemCreatedDate: DateTimeRangeSelectorModel? = nil, workItemCreatedByIds: [UUID]? = nil, workItemModifiedDate: DateTimeRangeSelectorModel? = nil, workItemModifiedByIds: [UUID]? = nil, inquiryFilter: IFilter? = nil) {
         self.testSuiteIds = testSuiteIds
         self.workItemGlobalIds = workItemGlobalIds
         self.workItemMedianDuration = workItemMedianDuration
@@ -85,6 +87,7 @@ public struct TestPlanTestPointsSearchApiModel: Codable, JSONEncodable, Hashable
         self.workItemCreatedByIds = workItemCreatedByIds
         self.workItemModifiedDate = workItemModifiedDate
         self.workItemModifiedByIds = workItemModifiedByIds
+        self.inquiryFilter = inquiryFilter
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -111,6 +114,7 @@ public struct TestPlanTestPointsSearchApiModel: Codable, JSONEncodable, Hashable
         case workItemCreatedByIds
         case workItemModifiedDate
         case workItemModifiedByIds
+        case inquiryFilter
     }
 
     // Encodable protocol methods
@@ -140,6 +144,7 @@ public struct TestPlanTestPointsSearchApiModel: Codable, JSONEncodable, Hashable
         try container.encodeIfPresent(workItemCreatedByIds, forKey: .workItemCreatedByIds)
         try container.encodeIfPresent(workItemModifiedDate, forKey: .workItemModifiedDate)
         try container.encodeIfPresent(workItemModifiedByIds, forKey: .workItemModifiedByIds)
+        try container.encodeIfPresent(inquiryFilter, forKey: .inquiryFilter)
     }
 }
 

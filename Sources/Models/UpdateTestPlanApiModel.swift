@@ -40,8 +40,12 @@ public struct UpdateTestPlanApiModel: Codable, JSONEncodable, Hashable {
     public var attributes: [String: AnyCodable]?
     /** Test plan tag names collection */
     public var tags: [TagApiModel]?
+    /** Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them. */
+    public var url: String?
+    /** Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified. */
+    public var bindDefectsToExternalIssueEnabled: Bool?
 
-    public init(id: UUID, lockedById: UUID? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable]? = nil, tags: [TagApiModel]? = nil) {
+    public init(id: UUID, lockedById: UUID? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable]? = nil, tags: [TagApiModel]? = nil, url: String? = nil, bindDefectsToExternalIssueEnabled: Bool? = nil) {
         self.id = id
         self.lockedById = lockedById
         self.name = name
@@ -54,6 +58,8 @@ public struct UpdateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         self.hasAutomaticDurationTimer = hasAutomaticDurationTimer
         self.attributes = attributes
         self.tags = tags
+        self.url = url
+        self.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -69,6 +75,8 @@ public struct UpdateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         case hasAutomaticDurationTimer
         case attributes
         case tags
+        case url
+        case bindDefectsToExternalIssueEnabled
     }
 
     // Encodable protocol methods
@@ -87,6 +95,8 @@ public struct UpdateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(hasAutomaticDurationTimer, forKey: .hasAutomaticDurationTimer)
         try container.encodeIfPresent(attributes, forKey: .attributes)
         try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(url, forKey: .url)
+        try container.encodeIfPresent(bindDefectsToExternalIssueEnabled, forKey: .bindDefectsToExternalIssueEnabled)
     }
 }
 

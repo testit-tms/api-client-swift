@@ -33,8 +33,9 @@ public struct WorkItemChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
     public var versionNumber: Int32ChangedFieldViewModel
     public var entityTypeName: StringChangedFieldViewModel
     public var parentId: GuidNullableChangedFieldViewModel
+    public var relatedWorkItems: RelatedWorkItemChangeViewModelArrayChangedFieldViewModel?
 
-    public init(name: StringChangedFieldWithDiffsViewModel? = nil, isDeleted: BooleanChangedFieldViewModel, projectId: GuidChangedFieldViewModel, isAutomated: BooleanChangedFieldViewModel, sectionId: GuidChangedFieldViewModel, description: StringChangedFieldWithDiffsViewModel? = nil, state: StringChangedFieldViewModel, priority: StringChangedFieldViewModel, duration: Int32ChangedFieldViewModel, attributes: [String: WorkItemChangedAttributeViewModel], steps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, preconditionSteps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, postconditionSteps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, autoTests: AutoTestChangeViewModelArrayChangedFieldViewModel, attachments: AttachmentChangeViewModelArrayChangedFieldViewModel, tags: StringArrayChangedFieldViewModel, links: WorkItemLinkChangeViewModelArrayChangedFieldViewModel, globalId: Int64ChangedFieldViewModel, versionNumber: Int32ChangedFieldViewModel, entityTypeName: StringChangedFieldViewModel, parentId: GuidNullableChangedFieldViewModel) {
+    public init(name: StringChangedFieldWithDiffsViewModel? = nil, isDeleted: BooleanChangedFieldViewModel, projectId: GuidChangedFieldViewModel, isAutomated: BooleanChangedFieldViewModel, sectionId: GuidChangedFieldViewModel, description: StringChangedFieldWithDiffsViewModel? = nil, state: StringChangedFieldViewModel, priority: StringChangedFieldViewModel, duration: Int32ChangedFieldViewModel, attributes: [String: WorkItemChangedAttributeViewModel], steps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, preconditionSteps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, postconditionSteps: WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel, autoTests: AutoTestChangeViewModelArrayChangedFieldViewModel, attachments: AttachmentChangeViewModelArrayChangedFieldViewModel, tags: StringArrayChangedFieldViewModel, links: WorkItemLinkChangeViewModelArrayChangedFieldViewModel, globalId: Int64ChangedFieldViewModel, versionNumber: Int32ChangedFieldViewModel, entityTypeName: StringChangedFieldViewModel, parentId: GuidNullableChangedFieldViewModel, relatedWorkItems: RelatedWorkItemChangeViewModelArrayChangedFieldViewModel? = nil) {
         self.name = name
         self.isDeleted = isDeleted
         self.projectId = projectId
@@ -56,6 +57,7 @@ public struct WorkItemChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         self.versionNumber = versionNumber
         self.entityTypeName = entityTypeName
         self.parentId = parentId
+        self.relatedWorkItems = relatedWorkItems
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -80,6 +82,7 @@ public struct WorkItemChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         case versionNumber
         case entityTypeName
         case parentId
+        case relatedWorkItems
     }
 
     // Encodable protocol methods
@@ -107,6 +110,7 @@ public struct WorkItemChangedFieldsViewModel: Codable, JSONEncodable, Hashable {
         try container.encode(versionNumber, forKey: .versionNumber)
         try container.encode(entityTypeName, forKey: .entityTypeName)
         try container.encode(parentId, forKey: .parentId)
+        try container.encodeIfPresent(relatedWorkItems, forKey: .relatedWorkItems)
     }
 }
 

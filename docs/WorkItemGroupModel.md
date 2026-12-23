@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **AnyCodable** |  | [optional] 
+**key** | **AnyCodable** |  | 
 **size** | **Int** |  | 
 **workItems** | [WorkItemShortModel] |  | 
 

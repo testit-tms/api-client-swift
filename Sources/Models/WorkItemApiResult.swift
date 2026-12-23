@@ -41,6 +41,10 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     /** Priority level of the work item */
     public var priority: WorkItemPriorityApiModel
     public var isAutomated: Bool
+    /** Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types. */
+    public var mustBeApproved: Bool?
+    /** External identifier of the work item from external systems */
+    public var externalId: String?
     /** Set of custom attributes associated with the work item */
     public var attributes: [String: AnyCodable]
     /** Set of tags applied to the work item */
@@ -59,6 +63,10 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     public var iterations: [IterationModel]
     /** Automated tests associated with the work item */
     public var autoTests: [AutoTestModel]
+    /** Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases. */
+    public var relatedWorkItems: [RelatedTestCaseApiModel]
+    /** Test pyramid layer of the work item */
+    public var layer: WorkItemLayerApiResult?
     /** Files attached to the work item */
     public var attachments: [AttachmentModel]
     /** Set of links related to the work item */
@@ -77,8 +85,10 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     public var modifiedById: UUID?
     /** Indicates whether the work item is marked as deleted */
     public var isDeleted: Bool
+    /** Full namespace of the work item */
+    public var namespace: String?
 
-    public init(id: UUID, globalId: Int64, versionId: UUID, versionNumber: Int, projectId: UUID, sectionId: UUID, name: String, description: String? = nil, sourceType: WorkItemSourceTypeApiModel, entityTypeName: WorkItemEntityTypeApiModel, duration: Int, medianDuration: Int64, state: WorkItemStateApiModel, priority: WorkItemPriorityApiModel, isAutomated: Bool, attributes: [String: AnyCodable], tags: [TagModel], sectionPreconditionSteps: [StepModel], sectionPostconditionSteps: [StepModel], preconditionSteps: [StepModel], steps: [StepModel], postconditionSteps: [StepModel], iterations: [IterationModel], autoTests: [AutoTestModel], attachments: [AttachmentModel], links: [LinkModel], externalIssues: [ExternalIssueApiResult], parameters: [WorkItemParameterKeyApiResult], createdDate: Date, createdById: UUID, modifiedDate: Date? = nil, modifiedById: UUID? = nil, isDeleted: Bool) {
+    public init(id: UUID, globalId: Int64, versionId: UUID, versionNumber: Int, projectId: UUID, sectionId: UUID, name: String, description: String? = nil, sourceType: WorkItemSourceTypeApiModel, entityTypeName: WorkItemEntityTypeApiModel, duration: Int, medianDuration: Int64, state: WorkItemStateApiModel, priority: WorkItemPriorityApiModel, isAutomated: Bool, mustBeApproved: Bool? = nil, externalId: String? = nil, attributes: [String: AnyCodable], tags: [TagModel], sectionPreconditionSteps: [StepModel], sectionPostconditionSteps: [StepModel], preconditionSteps: [StepModel], steps: [StepModel], postconditionSteps: [StepModel], iterations: [IterationModel], autoTests: [AutoTestModel], relatedWorkItems: [RelatedTestCaseApiModel], layer: WorkItemLayerApiResult? = nil, attachments: [AttachmentModel], links: [LinkModel], externalIssues: [ExternalIssueApiResult], parameters: [WorkItemParameterKeyApiResult], createdDate: Date, createdById: UUID, modifiedDate: Date? = nil, modifiedById: UUID? = nil, isDeleted: Bool, namespace: String? = nil) {
         self.id = id
         self.globalId = globalId
         self.versionId = versionId
@@ -94,6 +104,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         self.state = state
         self.priority = priority
         self.isAutomated = isAutomated
+        self.mustBeApproved = mustBeApproved
+        self.externalId = externalId
         self.attributes = attributes
         self.tags = tags
         self.sectionPreconditionSteps = sectionPreconditionSteps
@@ -103,6 +115,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         self.postconditionSteps = postconditionSteps
         self.iterations = iterations
         self.autoTests = autoTests
+        self.relatedWorkItems = relatedWorkItems
+        self.layer = layer
         self.attachments = attachments
         self.links = links
         self.externalIssues = externalIssues
@@ -112,6 +126,7 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         self.modifiedDate = modifiedDate
         self.modifiedById = modifiedById
         self.isDeleted = isDeleted
+        self.namespace = namespace
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -130,6 +145,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         case state
         case priority
         case isAutomated
+        case mustBeApproved
+        case externalId
         case attributes
         case tags
         case sectionPreconditionSteps
@@ -139,6 +156,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         case postconditionSteps
         case iterations
         case autoTests
+        case relatedWorkItems
+        case layer
         case attachments
         case links
         case externalIssues
@@ -148,6 +167,7 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         case modifiedDate
         case modifiedById
         case isDeleted
+        case namespace
     }
 
     // Encodable protocol methods
@@ -169,6 +189,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(state, forKey: .state)
         try container.encode(priority, forKey: .priority)
         try container.encode(isAutomated, forKey: .isAutomated)
+        try container.encodeIfPresent(mustBeApproved, forKey: .mustBeApproved)
+        try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encode(attributes, forKey: .attributes)
         try container.encode(tags, forKey: .tags)
         try container.encode(sectionPreconditionSteps, forKey: .sectionPreconditionSteps)
@@ -178,6 +200,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(postconditionSteps, forKey: .postconditionSteps)
         try container.encode(iterations, forKey: .iterations)
         try container.encode(autoTests, forKey: .autoTests)
+        try container.encode(relatedWorkItems, forKey: .relatedWorkItems)
+        try container.encodeIfPresent(layer, forKey: .layer)
         try container.encode(attachments, forKey: .attachments)
         try container.encode(links, forKey: .links)
         try container.encode(externalIssues, forKey: .externalIssues)
@@ -187,6 +211,7 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(modifiedDate, forKey: .modifiedDate)
         try container.encodeIfPresent(modifiedById, forKey: .modifiedById)
         try container.encode(isDeleted, forKey: .isDeleted)
+        try container.encodeIfPresent(namespace, forKey: .namespace)
     }
 }
 

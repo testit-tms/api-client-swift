@@ -56,7 +56,8 @@ public struct WorkItemShortApiResult: Codable, JSONEncodable, Hashable {
     public var isDeleted: Bool
     /** Array of tag names of Work Item */
     public var tagNames: [String]?
-    /** Set of iterations related to Work Item */
+    /** Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. */
+    @available(*, deprecated, message: "This property is deprecated.")
     public var iterations: [IterationApiResult]
     /** Set of links related to Work Item */
     public var links: [LinkShortApiResult]

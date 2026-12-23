@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **versionNumber** | [**Int32ChangedFieldViewModel**](Int32ChangedFieldViewModel.md) |  | 
 **entityTypeName** | [**StringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  | 
 **parentId** | [**GuidNullableChangedFieldViewModel**](GuidNullableChangedFieldViewModel.md) |  | 
+**relatedWorkItems** | [**RelatedWorkItemChangeViewModelArrayChangedFieldViewModel**](RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

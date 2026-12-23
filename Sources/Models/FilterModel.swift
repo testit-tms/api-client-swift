@@ -25,7 +25,7 @@ public struct FilterModel: Codable, JSONEncodable, Hashable {
     /** Indicates if the entity is deleted */
     public var isDeleted: Bool
 
-    public init(createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, data: WorkItemSearchQueryModel? = nil, projectId: UUID, fieldsToShow: AnyCodable? = nil, name: String, id: UUID, isDeleted: Bool) {
+    public init(createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, data: WorkItemSearchQueryModel? = nil, projectId: UUID, fieldsToShow: AnyCodable?, name: String, id: UUID, isDeleted: Bool) {
         self.createdDate = createdDate
         self.modifiedDate = modifiedDate
         self.createdById = createdById
@@ -61,7 +61,7 @@ public struct FilterModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(modifiedById, forKey: .modifiedById)
         try container.encodeIfPresent(data, forKey: .data)
         try container.encode(projectId, forKey: .projectId)
-        try container.encodeIfPresent(fieldsToShow, forKey: .fieldsToShow)
+        try container.encode(fieldsToShow, forKey: .fieldsToShow)
         try container.encode(name, forKey: .name)
         try container.encode(id, forKey: .id)
         try container.encode(isDeleted, forKey: .isDeleted)

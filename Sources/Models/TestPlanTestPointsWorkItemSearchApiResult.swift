@@ -24,13 +24,14 @@ public struct TestPlanTestPointsWorkItemSearchApiResult: Codable, JSONEncodable,
     public var attributes: [String: AnyCodable]
     public var orderRank: String?
     public var isAutomated: Bool
+    public var type: WorkItemEntityTypeApiModel
     public var name: String
     public var priority: WorkItemPriority
     public var section: TestPlanTestPointsSectionSearchApiResult
     public var created: AuditApiResult
     public var modified: AuditApiResult?
 
-    public init(id: UUID, globalId: Int64, versionId: UUID, versionNumber: Int, medianDuration: Int64? = nil, isDeleted: Bool? = nil, duration: Int64, state: WorkItemState, tags: [String], attributes: [String: AnyCodable], orderRank: String? = nil, isAutomated: Bool, name: String, priority: WorkItemPriority, section: TestPlanTestPointsSectionSearchApiResult, created: AuditApiResult, modified: AuditApiResult? = nil) {
+    public init(id: UUID, globalId: Int64, versionId: UUID, versionNumber: Int, medianDuration: Int64? = nil, isDeleted: Bool? = nil, duration: Int64, state: WorkItemState, tags: [String], attributes: [String: AnyCodable], orderRank: String? = nil, isAutomated: Bool, type: WorkItemEntityTypeApiModel, name: String, priority: WorkItemPriority, section: TestPlanTestPointsSectionSearchApiResult, created: AuditApiResult, modified: AuditApiResult? = nil) {
         self.id = id
         self.globalId = globalId
         self.versionId = versionId
@@ -43,6 +44,7 @@ public struct TestPlanTestPointsWorkItemSearchApiResult: Codable, JSONEncodable,
         self.attributes = attributes
         self.orderRank = orderRank
         self.isAutomated = isAutomated
+        self.type = type
         self.name = name
         self.priority = priority
         self.section = section
@@ -63,6 +65,7 @@ public struct TestPlanTestPointsWorkItemSearchApiResult: Codable, JSONEncodable,
         case attributes
         case orderRank
         case isAutomated
+        case type
         case name
         case priority
         case section
@@ -86,6 +89,7 @@ public struct TestPlanTestPointsWorkItemSearchApiResult: Codable, JSONEncodable,
         try container.encode(attributes, forKey: .attributes)
         try container.encodeIfPresent(orderRank, forKey: .orderRank)
         try container.encode(isAutomated, forKey: .isAutomated)
+        try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
         try container.encode(priority, forKey: .priority)
         try container.encode(section, forKey: .section)

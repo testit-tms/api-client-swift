@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **workItemCreatedByIds** | **[UUID]** | Specifies a work item creator IDs to search for | [optional] 
 **workItemModifiedDate** | [**DateTimeRangeSelectorModel**](DateTimeRangeSelectorModel.md) | Specifies a work item range of last modification date to search for | [optional] 
 **workItemModifiedByIds** | **[UUID]** | Specifies a work item last editor IDs to search for | [optional] 
+**inquiryFilter** | [**IFilter**](IFilter.md) | Specifies inquiry filter over result. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

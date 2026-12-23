@@ -26,6 +26,8 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
     public var isFlaky: Bool
     public var externalKey: String?
     public var globalId: Int64
+    /** Global identifier of the auto test case work item linked with the autotest */
+    public var autoTestCaseGlobalId: Int64?
     public var isDeleted: Bool
     public var mustBeApproved: Bool
     public var createdDate: Date
@@ -45,7 +47,7 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
     public var labels: [LabelApiResult]?
     public var tags: [String]?
 
-    public init(id: UUID, projectId: UUID, externalId: String? = nil, name: String, namespace: String? = nil, classname: String? = nil, steps: [AutoTestStepApiResult]? = nil, setup: [AutoTestStepApiResult]? = nil, teardown: [AutoTestStepApiResult]? = nil, title: String? = nil, description: String? = nil, isFlaky: Bool, externalKey: String? = nil, globalId: Int64, isDeleted: Bool, mustBeApproved: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, lastTestRunId: UUID? = nil, lastTestRunName: String? = nil, lastTestResultId: UUID? = nil, lastTestResultConfiguration: ConfigurationShortApiResult? = nil, lastTestResultOutcome: String? = nil, lastTestResultStatus: TestStatusApiResult? = nil, stabilityPercentage: Int64? = nil, layer: LayerApiResult? = nil, links: [LinkApiResult]? = nil, labels: [LabelApiResult]? = nil, tags: [String]? = nil) {
+    public init(id: UUID, projectId: UUID, externalId: String? = nil, name: String, namespace: String? = nil, classname: String? = nil, steps: [AutoTestStepApiResult]? = nil, setup: [AutoTestStepApiResult]? = nil, teardown: [AutoTestStepApiResult]? = nil, title: String? = nil, description: String? = nil, isFlaky: Bool, externalKey: String? = nil, globalId: Int64, autoTestCaseGlobalId: Int64? = nil, isDeleted: Bool, mustBeApproved: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, lastTestRunId: UUID? = nil, lastTestRunName: String? = nil, lastTestResultId: UUID? = nil, lastTestResultConfiguration: ConfigurationShortApiResult? = nil, lastTestResultOutcome: String? = nil, lastTestResultStatus: TestStatusApiResult? = nil, stabilityPercentage: Int64? = nil, layer: LayerApiResult? = nil, links: [LinkApiResult]? = nil, labels: [LabelApiResult]? = nil, tags: [String]? = nil) {
         self.id = id
         self.projectId = projectId
         self.externalId = externalId
@@ -60,6 +62,7 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         self.isFlaky = isFlaky
         self.externalKey = externalKey
         self.globalId = globalId
+        self.autoTestCaseGlobalId = autoTestCaseGlobalId
         self.isDeleted = isDeleted
         self.mustBeApproved = mustBeApproved
         self.createdDate = createdDate
@@ -94,6 +97,7 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         case isFlaky
         case externalKey
         case globalId
+        case autoTestCaseGlobalId
         case isDeleted
         case mustBeApproved
         case createdDate
@@ -131,6 +135,7 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(isFlaky, forKey: .isFlaky)
         try container.encodeIfPresent(externalKey, forKey: .externalKey)
         try container.encode(globalId, forKey: .globalId)
+        try container.encodeIfPresent(autoTestCaseGlobalId, forKey: .autoTestCaseGlobalId)
         try container.encode(isDeleted, forKey: .isDeleted)
         try container.encode(mustBeApproved, forKey: .mustBeApproved)
         try container.encode(createdDate, forKey: .createdDate)

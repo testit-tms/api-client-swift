@@ -12,7 +12,9 @@ import AnyCodable
 
 public struct UserNameApiResult: Codable, JSONEncodable, Hashable {
 
+    /** Identifier of the user. */
     public var id: UUID
+    /** Name of the user. Absent when the user is not found. */
     public var name: String?
 
     public init(id: UUID, name: String? = nil) {

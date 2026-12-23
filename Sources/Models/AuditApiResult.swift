@@ -12,8 +12,11 @@ import AnyCodable
 
 public struct AuditApiResult: Codable, JSONEncodable, Hashable {
 
+    /** Identifier of the user. */
     public var userId: UUID
+    /** Name of the user. Absent when the user is not found. */
     public var userName: String?
+    /** Date and time of the audit entry. */
     public var dateTime: Date
 
     public init(userId: UUID, userName: String? = nil, dateTime: Date) {

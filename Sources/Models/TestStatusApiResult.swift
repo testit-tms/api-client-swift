@@ -12,12 +12,17 @@ import AnyCodable
 
 public struct TestStatusApiResult: Codable, JSONEncodable, Hashable {
 
+    /** Identifier of the test status. */
     public var id: UUID
+    /** Name of the test status. */
     public var name: String
-    /** Collection of possible status types */
+    /** Type of the test status. */
     public var type: TestStatusApiType
+    /** Indicates whether the test status is a system one. */
     public var isSystem: Bool
+    /** Code of the test status. */
     public var code: String
+    /** Description of the test status. */
     public var description: String?
 
     public init(id: UUID, name: String, type: TestStatusApiType, isSystem: Bool, code: String, description: String? = nil) {

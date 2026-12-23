@@ -15,11 +15,11 @@ public struct WebhookResponse: Codable, JSONEncodable, Hashable {
     public var uri: String?
     public var statusCode: Int
     public var requestBody: String?
-    public var requestMeta: String
-    public var responseBody: String
-    public var responseMeta: String
+    public var requestMeta: String?
+    public var responseBody: String?
+    public var responseMeta: String?
 
-    public init(uri: String? = nil, statusCode: Int, requestBody: String? = nil, requestMeta: String, responseBody: String, responseMeta: String) {
+    public init(uri: String?, statusCode: Int, requestBody: String?, requestMeta: String?, responseBody: String?, responseMeta: String?) {
         self.uri = uri
         self.statusCode = statusCode
         self.requestBody = requestBody
@@ -41,9 +41,9 @@ public struct WebhookResponse: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(uri, forKey: .uri)
+        try container.encode(uri, forKey: .uri)
         try container.encode(statusCode, forKey: .statusCode)
-        try container.encodeIfPresent(requestBody, forKey: .requestBody)
+        try container.encode(requestBody, forKey: .requestBody)
         try container.encode(requestMeta, forKey: .requestMeta)
         try container.encode(responseBody, forKey: .responseBody)
         try container.encode(responseMeta, forKey: .responseMeta)

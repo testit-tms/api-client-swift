@@ -36,9 +36,13 @@ public struct CreateTestPlanApiModel: Codable, JSONEncodable, Hashable {
     public var hasAutomaticDurationTimer: Bool?
     /** Key value pair of test plan custom attributes */
     public var attributes: [String: AnyCodable]
+    /** Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link. */
+    public var url: String?
+    /** Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified. */
+    public var bindDefectsToExternalIssueEnabled: Bool?
     public var testSuite: TestSuiteTestPlanApiModel?
 
-    public init(tags: [TagApiModel]? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable], testSuite: TestSuiteTestPlanApiModel? = nil) {
+    public init(tags: [TagApiModel]? = nil, name: String, startDate: Date? = nil, endDate: Date? = nil, description: String? = nil, build: String? = nil, projectId: UUID, productName: String? = nil, hasAutomaticDurationTimer: Bool? = nil, attributes: [String: AnyCodable], url: String? = nil, bindDefectsToExternalIssueEnabled: Bool? = nil, testSuite: TestSuiteTestPlanApiModel? = nil) {
         self.tags = tags
         self.name = name
         self.startDate = startDate
@@ -49,6 +53,8 @@ public struct CreateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         self.productName = productName
         self.hasAutomaticDurationTimer = hasAutomaticDurationTimer
         self.attributes = attributes
+        self.url = url
+        self.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled
         self.testSuite = testSuite
     }
 
@@ -63,6 +69,8 @@ public struct CreateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         case productName
         case hasAutomaticDurationTimer
         case attributes
+        case url
+        case bindDefectsToExternalIssueEnabled
         case testSuite
     }
 
@@ -80,6 +88,8 @@ public struct CreateTestPlanApiModel: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(productName, forKey: .productName)
         try container.encodeIfPresent(hasAutomaticDurationTimer, forKey: .hasAutomaticDurationTimer)
         try container.encode(attributes, forKey: .attributes)
+        try container.encodeIfPresent(url, forKey: .url)
+        try container.encodeIfPresent(bindDefectsToExternalIssueEnabled, forKey: .bindDefectsToExternalIssueEnabled)
         try container.encodeIfPresent(testSuite, forKey: .testSuite)
     }
 }

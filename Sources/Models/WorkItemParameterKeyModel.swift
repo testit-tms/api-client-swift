@@ -13,13 +13,17 @@ import AnyCodable
 public struct WorkItemParameterKeyModel: Codable, JSONEncodable, Hashable {
 
     public var id: UUID
+    /** Indicates that the parameter is deleted */
+    public var isDeleted: Bool
 
-    public init(id: UUID) {
+    public init(id: UUID, isDeleted: Bool) {
         self.id = id
+        self.isDeleted = isDeleted
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
+        case isDeleted
     }
 
     // Encodable protocol methods
@@ -27,6 +31,7 @@ public struct WorkItemParameterKeyModel: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
+        try container.encode(isDeleted, forKey: .isDeleted)
     }
 }
 

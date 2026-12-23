@@ -31,4 +31,7 @@ public enum BackgroundJobType: String, Codable, CaseIterable {
     case copySections = "CopySections"
     case deleteSection = "DeleteSection"
     case importAutoTestsReport = "ImportAutoTestsReport"
+    case analyzeAutoTestLayers = "AnalyzeAutoTestLayers"
+    case actualizeWorkItemIterations = "ActualizeWorkItemIterations"
+    case actualizeWorkItemParameters = "ActualizeWorkItemParameters"
 }
