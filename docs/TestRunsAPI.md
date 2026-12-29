@@ -4,7 +4,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**apiV2TestRunsByAutoTestCasesPost**](TestRunsAPI.md#apiv2testrunsbyautotestcasespost) | **POST** /api/v2/testRuns/byAutoTestCases | Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
 [**apiV2TestRunsDelete**](TestRunsAPI.md#apiv2testrunsdelete) | **DELETE** /api/v2/testRuns | Delete multiple test runs
 [**apiV2TestRunsIdAutoTestsNamespacesGet**](TestRunsAPI.md#apiv2testrunsidautotestsnamespacesget) | **GET** /api/v2/testRuns/{id}/autoTestsNamespaces | Get autotest classes and namespaces in test run
 [**apiV2TestRunsIdDelete**](TestRunsAPI.md#apiv2testrunsiddelete) | **DELETE** /api/v2/testRuns/{id} | Delete test run
@@ -31,54 +30,6 @@ Method | HTTP request | Description
 [**stopTestRun**](TestRunsAPI.md#stoptestrun) | **POST** /api/v2/testRuns/{id}/stop | Stop TestRun
 [**updateEmpty**](TestRunsAPI.md#updateempty) | **PUT** /api/v2/testRuns | Update empty TestRun
 
-
-# **apiV2TestRunsByAutoTestCasesPost**
-```swift
-    open class func apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel? = nil, completion: @escaping (_ data: TestRunV2ApiResult?, _ error: Error?) -> Void)
-```
-
-Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import TestitApiClient
-
-let createTestRunAndFillByAutoTestCasesApiModel = CreateTestRunAndFillByAutoTestCasesApiModel(projectId: 123, filter: CompositeFilter(filters: [IFilter(filters: [nil], _operator: CollectionOperator(), value: JsonElement(valueKind: JsonValueKind()), field: "field_example", filter: nil)], _operator: LogicalOperator()), name: "name_example", configurationIds: [123], description: "description_example", launchSource: "launchSource_example", option: TestRunLaunchOptionApiModel(customParameters: "TODO", webhookIds: [123]), tags: ["tags_example"]) // CreateTestRunAndFillByAutoTestCasesApiModel | Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs (optional)
-
-// Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-TestRunsAPI.apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel: createTestRunAndFillByAutoTestCasesApiModel) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **createTestRunAndFillByAutoTestCasesApiModel** | [**CreateTestRunAndFillByAutoTestCasesApiModel**](CreateTestRunAndFillByAutoTestCasesApiModel.md) | Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs | [optional] 
-
-### Return type
-
-[**TestRunV2ApiResult**](TestRunV2ApiResult.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Cookies](../README.md#Cookies)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apiV2TestRunsDelete**
 ```swift

@@ -13,55 +13,6 @@ import AnyCodable
 open class TestRunsAPI {
 
     /**
-     Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-     
-     - parameter createTestRunAndFillByAutoTestCasesApiModel: (body) Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @discardableResult
-    open class func apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel? = nil, apiResponseQueue: DispatchQueue = TestitApiClientAPI.apiResponseQueue, completion: @escaping ((_ data: TestRunV2ApiResult?, _ error: Error?) -> Void)) -> RequestTask {
-        return apiV2TestRunsByAutoTestCasesPostWithRequestBuilder(createTestRunAndFillByAutoTestCasesApiModel: createTestRunAndFillByAutoTestCasesApiModel).execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-     - POST /api/v2/testRuns/byAutoTestCases
-     - API Key:
-       - type: apiKey Authorization (HEADER)
-       - name: PrivateToken
-     - API Key:
-       - type: apiKey session 
-       - name: Cookies
-     - parameter createTestRunAndFillByAutoTestCasesApiModel: (body) Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)
-     - returns: RequestBuilder<TestRunV2ApiResult> 
-     */
-    open class func apiV2TestRunsByAutoTestCasesPostWithRequestBuilder(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel? = nil) -> RequestBuilder<TestRunV2ApiResult> {
-        let localVariablePath = "/api/v2/testRuns/byAutoTestCases"
-        let localVariableURLString = TestitApiClientAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTestRunAndFillByAutoTestCasesApiModel)
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            "Content-Type": "application/json",
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<TestRunV2ApiResult>.Type = TestitApiClientAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
-    }
-
-    /**
      Delete multiple test runs
      
      - parameter testRunSelectApiModel: (body)  (optional)

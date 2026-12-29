@@ -17,5 +17,4 @@ public enum CustomAttributeTypesEnum: String, Codable, CaseIterable {
     case user = "user"
     case multipleoptions = "multipleOptions"
     case checkbox = "checkbox"
-    case numeric = "numeric"
 }

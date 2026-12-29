@@ -28,9 +28,6 @@ Name | Type | Description | Notes
 **postconditionSteps** | [StepModel] | Set of postcondition steps that are executed after completing the main steps | 
 **iterations** | [IterationModel] | Associated iterations linked to the work item | 
 **autoTests** | [AutoTestModel] | Automated tests associated with the work item | 
-**manualTestId** | **UUID** | Identifier of the linked manual test | [optional] 
-**autoTestCases** | [AutoTestCaseApiModel] | Set of automated test cases linked to the work item | 
-**layer** | [**WorkItemLayerApiResult**](WorkItemLayerApiResult.md) | Test pyramid layer of the work item | [optional] 
 **attachments** | [AttachmentModel] | Files attached to the work item | 
 **links** | [LinkModel] | Set of links related to the work item | 
 **externalIssues** | [ExternalIssueApiResult] | Set of external issues related to the work item | 

@@ -44,9 +44,8 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
     public var links: [LinkApiResult]?
     public var labels: [LabelApiResult]?
     public var tags: [String]?
-    public var manualTestId: UUID?
 
-    public init(id: UUID, projectId: UUID, externalId: String? = nil, name: String, namespace: String? = nil, classname: String? = nil, steps: [AutoTestStepApiResult]? = nil, setup: [AutoTestStepApiResult]? = nil, teardown: [AutoTestStepApiResult]? = nil, title: String? = nil, description: String? = nil, isFlaky: Bool, externalKey: String? = nil, globalId: Int64, isDeleted: Bool, mustBeApproved: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, lastTestRunId: UUID? = nil, lastTestRunName: String? = nil, lastTestResultId: UUID? = nil, lastTestResultConfiguration: ConfigurationShortApiResult? = nil, lastTestResultOutcome: String? = nil, lastTestResultStatus: TestStatusApiResult? = nil, stabilityPercentage: Int64? = nil, layer: LayerApiResult? = nil, links: [LinkApiResult]? = nil, labels: [LabelApiResult]? = nil, tags: [String]? = nil, manualTestId: UUID? = nil) {
+    public init(id: UUID, projectId: UUID, externalId: String? = nil, name: String, namespace: String? = nil, classname: String? = nil, steps: [AutoTestStepApiResult]? = nil, setup: [AutoTestStepApiResult]? = nil, teardown: [AutoTestStepApiResult]? = nil, title: String? = nil, description: String? = nil, isFlaky: Bool, externalKey: String? = nil, globalId: Int64, isDeleted: Bool, mustBeApproved: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, lastTestRunId: UUID? = nil, lastTestRunName: String? = nil, lastTestResultId: UUID? = nil, lastTestResultConfiguration: ConfigurationShortApiResult? = nil, lastTestResultOutcome: String? = nil, lastTestResultStatus: TestStatusApiResult? = nil, stabilityPercentage: Int64? = nil, layer: LayerApiResult? = nil, links: [LinkApiResult]? = nil, labels: [LabelApiResult]? = nil, tags: [String]? = nil) {
         self.id = id
         self.projectId = projectId
         self.externalId = externalId
@@ -78,7 +77,6 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         self.links = links
         self.labels = labels
         self.tags = tags
-        self.manualTestId = manualTestId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -113,7 +111,6 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         case links
         case labels
         case tags
-        case manualTestId
     }
 
     // Encodable protocol methods
@@ -151,7 +148,6 @@ public struct AutoTestApiResult: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(links, forKey: .links)
         try container.encodeIfPresent(labels, forKey: .labels)
         try container.encodeIfPresent(tags, forKey: .tags)
-        try container.encodeIfPresent(manualTestId, forKey: .manualTestId)
     }
 }
 

@@ -1,8 +1,8 @@
 # Using 7.18.0
 # npm install @openapitools/openapi-generator-cli -g
 
-FILE_NAME="v2-swagger-6.0.json"
-NEW_VERSION="0.6.1-tms.6.0"
+FILE_NAME="swagger_6_0_v2.json"
+NEW_VERSION="0.6.2-tms.6.0"
 GENERATOR="openapi-generator-cli-7.9.0.jar"
 
 if [ ! -f ".swagger/$FILE_NAME" ]; then

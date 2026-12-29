@@ -873,7 +873,7 @@ Create project
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import TestitApiClient
 
-let createProjectApiModel = CreateProjectApiModel(name: "name_example", description: "description_example", isFavorite: false, workflowId: 123, testStrategy: TestStrategy(), testCaseCoverageMode: TestCaseCoverageMode()) // CreateProjectApiModel |  (optional)
+let createProjectApiModel = CreateProjectApiModel(name: "name_example", description: "description_example", isFavorite: false, workflowId: 123) // CreateProjectApiModel |  (optional)
 
 // Create project
 ProjectsAPI.createProject(createProjectApiModel: createProjectApiModel) { (response, error) in
@@ -1259,7 +1259,7 @@ Update project
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import TestitApiClient
 
-let updateProjectApiModel = UpdateProjectApiModel(id: 123, name: "name_example", description: "description_example", isFavorite: false, workflowId: 123, testStrategy: TestStrategy(), testCaseCoverageMode: TestCaseCoverageMode()) // UpdateProjectApiModel |  (optional)
+let updateProjectApiModel = UpdateProjectApiModel(id: 123, name: "name_example", description: "description_example", isFavorite: false, workflowId: 123) // UpdateProjectApiModel |  (optional)
 
 // Update project
 ProjectsAPI.updateProject(updateProjectApiModel: updateProjectApiModel) { (response, error) in

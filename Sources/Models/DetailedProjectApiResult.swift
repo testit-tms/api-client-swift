@@ -50,12 +50,8 @@ public struct DetailedProjectApiResult: Codable, JSONEncodable, Hashable {
     public var type: ProjectType
     /** ID of the workflow used in project */
     public var workflowId: UUID
-    /** Test strategy of the project */
-    public var testStrategy: TestStrategy
-    /** Coverage mode of test cases of the project */
-    public var testCaseCoverageMode: TestCaseCoverageMode
 
-    public init(attributesScheme: [CustomAttributeApiResult]? = nil, testPlansAttributesScheme: [CustomAttributeApiResult]? = nil, id: UUID, description: String? = nil, name: String, isFavorite: Bool, workItemsCount: Int64, testCasesCount: Int64? = nil, sharedStepsCount: Int64? = nil, checkListsCount: Int64? = nil, autoTestsCount: Int64? = nil, isDeleted: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, type: ProjectType, workflowId: UUID, testStrategy: TestStrategy, testCaseCoverageMode: TestCaseCoverageMode) {
+    public init(attributesScheme: [CustomAttributeApiResult]? = nil, testPlansAttributesScheme: [CustomAttributeApiResult]? = nil, id: UUID, description: String? = nil, name: String, isFavorite: Bool, workItemsCount: Int64, testCasesCount: Int64? = nil, sharedStepsCount: Int64? = nil, checkListsCount: Int64? = nil, autoTestsCount: Int64? = nil, isDeleted: Bool, createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, type: ProjectType, workflowId: UUID) {
         self.attributesScheme = attributesScheme
         self.testPlansAttributesScheme = testPlansAttributesScheme
         self.id = id
@@ -75,8 +71,6 @@ public struct DetailedProjectApiResult: Codable, JSONEncodable, Hashable {
         self.globalId = globalId
         self.type = type
         self.workflowId = workflowId
-        self.testStrategy = testStrategy
-        self.testCaseCoverageMode = testCaseCoverageMode
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -99,8 +93,6 @@ public struct DetailedProjectApiResult: Codable, JSONEncodable, Hashable {
         case globalId
         case type
         case workflowId
-        case testStrategy
-        case testCaseCoverageMode
     }
 
     // Encodable protocol methods
@@ -126,8 +118,6 @@ public struct DetailedProjectApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(globalId, forKey: .globalId)
         try container.encode(type, forKey: .type)
         try container.encode(workflowId, forKey: .workflowId)
-        try container.encode(testStrategy, forKey: .testStrategy)
-        try container.encode(testCaseCoverageMode, forKey: .testCaseCoverageMode)
     }
 }
 

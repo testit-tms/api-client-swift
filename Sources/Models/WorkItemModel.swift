@@ -23,8 +23,6 @@ public struct WorkItemModel: Codable, JSONEncodable, Hashable {
     public var entityTypeName: WorkItemTypeModel
     public var isAutomated: Bool
     public var autoTests: [AutoTestModel]?
-    public var manualTestId: UUID?
-    public var autoTestCases: [AutoTestCaseResult]?
     public var attachments: [AttachmentModel]?
     public var sectionPreconditionSteps: [StepModel]?
     public var sectionPostconditionSteps: [StepModel]?
@@ -54,7 +52,7 @@ public struct WorkItemModel: Codable, JSONEncodable, Hashable {
     public var links: [LinkModel]
     public var name: String
 
-    public init(versionId: UUID, medianDuration: Int64, isDeleted: Bool, projectId: UUID, entityTypeName: WorkItemTypeModel, isAutomated: Bool, autoTests: [AutoTestModel]? = nil, manualTestId: UUID? = nil, autoTestCases: [AutoTestCaseResult]? = nil, attachments: [AttachmentModel]? = nil, sectionPreconditionSteps: [StepModel]? = nil, sectionPostconditionSteps: [StepModel]? = nil, versionNumber: Int, iterations: [IterationModel]? = nil, externalIssues: [ExternalIssueModel], parameters: [WorkItemParameterKeyModel], createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, externalId: String? = nil, id: UUID, sectionId: UUID, description: String? = nil, state: WorkItemStates, priority: WorkItemPriorityModel, sourceType: WorkItemSourceTypeModel, steps: [StepModel], preconditionSteps: [StepModel], postconditionSteps: [StepModel], duration: Int64, attributes: [String: AnyCodable], tags: [TagModel], links: [LinkModel], name: String) {
+    public init(versionId: UUID, medianDuration: Int64, isDeleted: Bool, projectId: UUID, entityTypeName: WorkItemTypeModel, isAutomated: Bool, autoTests: [AutoTestModel]? = nil, attachments: [AttachmentModel]? = nil, sectionPreconditionSteps: [StepModel]? = nil, sectionPostconditionSteps: [StepModel]? = nil, versionNumber: Int, iterations: [IterationModel]? = nil, externalIssues: [ExternalIssueModel], parameters: [WorkItemParameterKeyModel], createdDate: Date, modifiedDate: Date? = nil, createdById: UUID, modifiedById: UUID? = nil, globalId: Int64, externalId: String? = nil, id: UUID, sectionId: UUID, description: String? = nil, state: WorkItemStates, priority: WorkItemPriorityModel, sourceType: WorkItemSourceTypeModel, steps: [StepModel], preconditionSteps: [StepModel], postconditionSteps: [StepModel], duration: Int64, attributes: [String: AnyCodable], tags: [TagModel], links: [LinkModel], name: String) {
         self.versionId = versionId
         self.medianDuration = medianDuration
         self.isDeleted = isDeleted
@@ -62,8 +60,6 @@ public struct WorkItemModel: Codable, JSONEncodable, Hashable {
         self.entityTypeName = entityTypeName
         self.isAutomated = isAutomated
         self.autoTests = autoTests
-        self.manualTestId = manualTestId
-        self.autoTestCases = autoTestCases
         self.attachments = attachments
         self.sectionPreconditionSteps = sectionPreconditionSteps
         self.sectionPostconditionSteps = sectionPostconditionSteps
@@ -101,8 +97,6 @@ public struct WorkItemModel: Codable, JSONEncodable, Hashable {
         case entityTypeName
         case isAutomated
         case autoTests
-        case manualTestId
-        case autoTestCases
         case attachments
         case sectionPreconditionSteps
         case sectionPostconditionSteps
@@ -143,8 +137,6 @@ public struct WorkItemModel: Codable, JSONEncodable, Hashable {
         try container.encode(entityTypeName, forKey: .entityTypeName)
         try container.encode(isAutomated, forKey: .isAutomated)
         try container.encodeIfPresent(autoTests, forKey: .autoTests)
-        try container.encodeIfPresent(manualTestId, forKey: .manualTestId)
-        try container.encodeIfPresent(autoTestCases, forKey: .autoTestCases)
         try container.encodeIfPresent(attachments, forKey: .attachments)
         try container.encodeIfPresent(sectionPreconditionSteps, forKey: .sectionPreconditionSteps)
         try container.encodeIfPresent(sectionPostconditionSteps, forKey: .sectionPostconditionSteps)
